@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharaneesh S — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --hue:155;
+  --primary:#00c97a;
+  --primary-alt:#00a862;
+  --primary-light:rgba(0,201,122,0.12);
+  --bg:#0b0f0e;
+  --bg2:#111815;
+  --bg3:#141d1a;
+  --card:#141d1a;
+  --card2:#192320;
+  --border:rgba(0,201,122,0.12);
+  --border2:rgba(255,255,255,0.06);
+  --text:#e8f0ec;
+  --text2:#8fa89b;
+  --text3:#4d6358;
+  --white:#fff;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow2:0 2px 12px rgba(0,0,0,0.3);
+  --radius:12px;
+  --radius2:20px;
+  --transition:.28s ease;
+}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--primary);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--primary-alt)}
+img{max-width:100%;display:block}
+ul{list-style:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:10px}
+
+/* ── LAYOUT ── */
+.container{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+.d-grid{display:grid}
+.section{padding:5.5rem 0}
+
+/* ── SECTION HEADER ── */
+.section__header{text-align:center;margin-bottom:3rem}
+.section__title{font-size:2.2rem;font-weight:700;color:var(--text);letter-spacing:-.02em;margin-bottom:.4rem}
+.section__subtitle{font-size:.85rem;color:var(--primary);font-weight:500;text-transform:uppercase;letter-spacing:.12em}
+
+/* ── BUTTON ── */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.6rem;border-radius:100px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.88rem;transition:all var(--transition);cursor:pointer;border:none}
+.btn--primary{background:var(--primary);color:#030f0a}
+.btn--primary:hover{background:var(--primary-alt);color:#030f0a;transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,201,122,.35)}
+.btn--outline{background:transparent;border:1.5px solid var(--primary);color:var(--primary)}
+.btn--outline:hover{background:var(--primary-light);transform:translateY(-2px)}
+
+/* ── HEADER / NAV ── */
+.header{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(11,15,14,.88);backdrop-filter:blur(22px);border-bottom:1px solid var(--border2);transition:box-shadow var(--transition)}
+.header.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.5)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.nav__logo{font-size:1.35rem;font-weight:700;color:var(--text);letter-spacing:-.03em}
+.nav__logo span{color:var(--primary)}
+.nav__list{display:flex;align-items:center;gap:.2rem}
+.nav__link{padding:.45rem .85rem;border-radius:8px;font-size:.82rem;font-weight:500;color:var(--text2);transition:all var(--transition)}
+.nav__link:hover,.nav__link.active{color:var(--primary);background:var(--primary-light)}
+.nav__toggle{display:none;cursor:pointer;font-size:1.4rem;color:var(--text)}
+.nav__close{display:none;position:absolute;top:1.2rem;right:1.5rem;font-size:1.4rem;cursor:pointer;color:var(--text2)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:66px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--bg) 0%,var(--bg2) 60%,#0d1a14 100%)}
+.hero::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,122,.07),transparent 70%);top:-200px;right:-150px;pointer-events:none}
+.hero::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,122,.04),transparent 70%);bottom:-150px;left:-100px;pointer-events:none}
+.hero__wrapper{grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center;padding:3rem 0}
+.hero__content{z-index:1}
+.hero__greeting{display:inline-flex;align-items:center;gap:.6rem;background:var(--primary-light);border:1px solid var(--border);border-radius:100px;padding:.35rem 1rem;font-size:.75rem;font-weight:600;color:var(--primary);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp .6s .1s both}
+.hero__greeting::before{content:'';width:6px;height:6px;background:var(--primary);border-radius:50%;animation:blink 1.8s infinite}
+.hero__title{font-size:clamp(2.8rem,5.5vw,5rem);font-weight:700;line-height:1.05;letter-spacing:-.04em;margin-bottom:1.2rem;animation:fadeUp .7s .2s both}
+.hero__title .name-accent{color:var(--primary)}
+.hero__title .name-outline{-webkit-text-stroke:1.5px var(--primary);color:transparent}
+.hero__description{font-size:1rem;color:var(--text2);line-height:1.8;margin-bottom:2rem;max-width:520px;animation:fadeUp .7s .3s both}
+.hero__btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.5rem;animation:fadeUp .7s .4s both}
+.hero__info{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;border-top:1px solid var(--border2);padding-top:2rem;animation:fadeUp .7s .5s both}
+.hero__info-wrapper{text-align:center;padding:1rem .5rem;background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);transition:all var(--transition)}
+.hero__info-wrapper:hover{border-color:var(--border);transform:translateY(-3px)}
+.hero__info-number{font-size:2rem;font-weight:700;color:var(--primary);letter-spacing:-.03em;line-height:1}
+.hero__info-title{font-size:.72rem;color:var(--text2);margin-top:.3rem;font-weight:500;line-height:1.35}
+.hero__img-wrap{position:relative;display:flex;justify-content:center;align-items:center;animation:fadeUp .8s .25s both}
+.hero__img-blob{width:340px;height:380px;background:linear-gradient(145deg,var(--card2),var(--bg3));border:2px solid var(--border);border-radius:60% 40% 55% 45% / 50% 55% 45% 50%;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;box-shadow:var(--shadow);animation:morphBlob 8s ease-in-out infinite}
+.hero__img-blob::before{content:'';position:absolute;inset:-2px;border-radius:inherit;background:linear-gradient(135deg,var(--primary),transparent,var(--primary));opacity:.15;z-index:0}
+.hero__avatar{font-size:7rem;z-index:1;filter:drop-shadow(0 4px 16px rgba(0,201,122,.3))}
+.hero__img-dots{position:absolute;top:-20px;right:-20px;width:120px;height:120px;background-image:radial-gradient(circle,rgba(0,201,122,.25) 1.5px,transparent 1.5px);background-size:14px 14px;opacity:.6}
+
+/* ── ABOUT ── */
+.about{background:var(--bg2)}
+.about__wrapper{grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.about__tag{display:inline-block;background:var(--primary-light);color:var(--primary);border:1px solid var(--border);border-radius:100px;padding:.3rem .9rem;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+.about__title{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-bottom:1.2rem;color:var(--text)}
+.about__description{color:var(--text2);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem}
+.skills__title{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:1.2rem}
+.skills__wrapper{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+.skills__content{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:1.2rem}
+.skills__subtitle{font-size:.78rem;font-weight:700;color:var(--primary);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--border2)}
+.skills__list{display:flex;flex-direction:column;gap:.35rem}
+.skills__item{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text2)}
+.skills__item i{color:var(--primary);font-size:.75rem;flex-shrink:0}
+
+/* ── QUALIFICATION ── */
+.qualification{background:var(--bg)}
+.qualification__wrapper{margin-bottom:3rem}
+.qualification__name{display:flex;align-items:center;gap:.7rem;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border2)}
+.qualification__name i{color:var(--primary);font-size:1.2rem}
+.qualification__content{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.qualification__item{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);padding:1.8rem;position:relative;overflow:hidden;transition:all var(--transition)}
+.qualification__item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:0;transition:opacity var(--transition)}
+.qualification__item:hover{border-color:var(--border);transform:translateY(-3px);box-shadow:var(--shadow)}
+.qualification__item:hover::before{opacity:1}
+.qualification__title h2{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.qualification__title h3{font-size:.88rem;color:var(--primary);font-weight:600;margin-bottom:.2rem}
+.qualification__title h4{font-size:.82rem;color:var(--text2)}
+.qualification__description{color:var(--text2);font-size:.875rem;line-height:1.75}
+.qualification__date h3{font-size:.78rem;color:var(--primary);font-weight:600;margin-top:.8rem;background:var(--primary-light);display:inline-block;padding:.2rem .7rem;border-radius:100px;border:1px solid var(--border)}
+.qualification__footer{display:flex;align-items:center;gap:1rem;justify-content:center;padding:2rem;background:var(--card);border-radius:var(--radius2);border:1px solid var(--border2)}
+.qualification__footer-text{color:var(--text2);font-size:.9rem}
+
+/* ── SERVICE ── */
+.service{background:var(--bg2)}
+.service__wrapper{grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.service__card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);padding:2rem;transition:all var(--transition);position:relative;overflow:hidden}
+.service__card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);transform:scaleX(0);transition:transform var(--transition)}
+.service__card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:var(--shadow)}
+.service__card:hover::after{transform:scaleX(1)}
+.service__icon{width:52px;height:52px;background:var(--primary-light);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.service__icon i{font-size:1.4rem;color:var(--primary)}
+.service__title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.3}
+
+/* ── PROJECTS (SWIPER) ── */
+.testimonial{background:var(--bg);padding-bottom:6rem}
+.testimonial__wrapper{padding-bottom:3rem}
+.testimonial__card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transition:all var(--transition)}
+.testimonial__card:hover{border-color:var(--border);box-shadow:var(--shadow)}
+.testimonial__img{width:100%;height:100%;object-fit:cover;min-height:280px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:4rem}
+.proj-placeholder{width:100%;min-height:280px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,var(--card2),var(--bg3));border-right:1px solid var(--border2)}
+.testimonial__content{padding:2rem}
+.testimonial__content h1{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:.8rem;letter-spacing:-.02em}
+.testimonial__content h4{font-size:.75rem;color:var(--primary);font-weight:600;margin-bottom:1rem;background:var(--primary-light);padding:.3rem .7rem;border-radius:8px;display:inline-block;border:1px solid var(--border)}
+.swiper-pagination-bullet{background:var(--text3)}
+.swiper-pagination-bullet-active{background:var(--primary)}
+
+/* ── BLOGS ── */
+.blog{background:var(--bg2)}
+.blog .service__wrapper{grid-template-columns:repeat(3,1fr)}
+.blog__card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);overflow:hidden;transition:all var(--transition);display:flex;flex-direction:column}
+.blog__card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:var(--shadow)}
+.blog__icon-wrap{height:140px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,var(--card2),var(--bg3));border-bottom:1px solid var(--border2)}
+.blog__body{padding:1.6rem;flex:1;display:flex;flex-direction:column}
+.blog__title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.8rem;line-height:1.4}
+.blog__excerpt{font-size:.85rem;color:var(--text2);line-height:1.7;flex:1;margin-bottom:1.2rem;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.blog__link{font-size:.82rem;font-weight:600;color:var(--primary);display:flex;align-items:center;gap:.3rem;transition:gap var(--transition)}
+.blog__link:hover{gap:.6rem}
+
+/* ── CERTIFICATION ── */
+.certification{background:var(--bg)}
+.cert__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:2rem}
+.cert__item{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;transition:all var(--transition)}
+.cert__item:hover{border-color:var(--border);transform:translateX(4px);box-shadow:var(--shadow2)}
+.cert__icon{width:38px;height:38px;background:var(--primary-light);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cert__text{font-size:.87rem;font-weight:600;color:var(--text2)}
+.cert__text a{color:var(--text2);transition:color var(--transition)}
+.cert__text a:hover{color:var(--primary)}
+.achieve__item{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:.8rem;font-size:.88rem;color:var(--text2);margin-bottom:.8rem;transition:all var(--transition)}
+.achieve__item:hover{border-color:var(--border)}
+.achieve__item i{color:var(--primary);font-size:.9rem;flex-shrink:0;margin-top:.15rem}
+
+/* ── FOOTER ── */
+.footer{background:var(--bg2);padding:4rem 0 2rem;border-top:1px solid var(--border2)}
+.footer__wrapper{grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:2.5rem}
+.footer__title{font-size:.8rem;font-weight:700;color:var(--primary);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+.footer__social-list{display:flex;gap:.7rem}
+.footer__social-link{width:40px;height:40px;background:var(--card);border:1px solid var(--border2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--text2);transition:all var(--transition)}
+.footer__social-link:hover{background:var(--primary-light);border-color:var(--border);color:var(--primary);transform:translateY(-2px)}
+.footer__contact{color:var(--text2);font-size:.9rem;transition:color var(--transition)}
+.footer__contact:hover{color:var(--primary)}
+.footer__copyright{text-align:center;font-size:.78rem;color:var(--text3);margin-top:.4rem}
+
+/* ── SCROLL TO TOP ── */
+.scroll-top{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--primary);color:#030f0a;border:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;opacity:0;transform:translateY(10px);transition:all var(--transition);z-index:300}
+.scroll-top.show{opacity:1;transform:translateY(0)}
+.scroll-top:hover{background:var(--primary-alt);transform:translateY(-3px)}
+
+
+/* ── VERTICAL PROJECT SLIDER ── */
+.proj-slider{display:flex;gap:2rem;align-items:flex-start}
+.proj-track{flex:1;display:flex;flex-direction:column;gap:1.2rem}
+.proj-slide{display:grid;opacity:.45;transform:scale(.97);transition:all .35s ease;cursor:pointer}
+.proj-slide.active{opacity:1;transform:scale(1)}
+.proj-nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:.5rem 0}
+.proj-btn{width:40px;height:40px;border-radius:50%;background:var(--card);border:1.5px solid var(--border);color:var(--primary);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition);flex-shrink:0}
+.proj-btn:hover{background:var(--primary);color:#030f0a;border-color:var(--primary);transform:scale(1.08)}
+.proj-dots{display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.proj-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);cursor:pointer;transition:all var(--transition)}
+.proj-dot.active{background:var(--primary);height:22px;border-radius:4px}
+@media(max-width:900px){.proj-slider{flex-direction:column}.proj-nav{flex-direction:row}.proj-dot.active{height:8px;width:22px}}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes morphBlob{0%,100%{border-radius:60% 40% 55% 45%/50% 55% 45% 50%}33%{border-radius:45% 55% 40% 60%/60% 40% 55% 45%}66%{border-radius:55% 45% 60% 40%/45% 60% 40% 55%}}
+
+/* ── SCROLL REVEAL ── */
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+[data-reveal].revealed{opacity:1;transform:translateY(0)}
+[data-reveal-delay="1"]{transition-delay:.1s}
+[data-reveal-delay="2"]{transition-delay:.18s}
+[data-reveal-delay="3"]{transition-delay:.26s}
+[data-reveal-delay="4"]{transition-delay:.34s}
+
+/* ── MOBILE MENU ── */
+@media(max-width:900px){
+  .nav__list{position:fixed;top:0;right:-100%;width:260px;height:100vh;background:var(--bg2);border-left:1px solid var(--border2);flex-direction:column;align-items:flex-start;padding:4.5rem 1.5rem 2rem;gap:.4rem;transition:right .3s ease;box-shadow:-8px 0 32px rgba(0,0,0,.4)}
+  .nav__list.open{right:0}
+  .nav__toggle{display:block}
+  .nav__close{display:block}
+  .hero__wrapper{grid-template-columns:1fr;text-align:center}
+  .hero__img-wrap{order:-1}
+  .hero__btns{justify-content:center}
+  .hero__info{grid-template-columns:repeat(2,1fr)}
+  .about__wrapper,.service__wrapper,.footer__wrapper{grid-template-columns:1fr}
+  .skills__wrapper{grid-template-columns:1fr}
+  .testimonial__card{grid-template-columns:1fr}
+  .qualification__content{grid-template-columns:1fr}
+  .section__title{font-size:1.8rem}
+}
+@media(max-width:600px){
+  .hero__info{grid-template-columns:1fr 1fr}
+  .blog .service__wrapper{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header id="header" class="header">
+  <div class="container">
+    <nav class="nav">
+      <div class="nav__logo">DS<span>.</span></div>
+      <ul class="nav__list" id="nav-menu">
+        <li><i class="ri-close-line nav__close" id="nav-close"></i></li>
+        <li><a href="#hero" class="nav__link active">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#qualification" class="nav__link">Qualification</a></li>
+        <li><a href="#service" class="nav__link">Services</a></li>
+        <li><a href="#project" class="nav__link">Projects</a></li>
+        <li><a href="#certification" class="nav__link">Certification</a></li>
+        <li><a href="#footer" class="nav__link">Contact</a></li>
+      </ul>
+      <i class="ri-menu-3-line nav__toggle" id="nav-toggle"></i>
+    </nav>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="d-grid hero__wrapper">
+      <div class="hero__content">
+        <div class="hero__greeting">Available for Opportunities</div>
+        <h1 class="hero__title">
+          Dharaneesh
+        </h1>
+        <p class="hero__description">Data Analyst · Python · SQL · Power BI · Tableau · AI & Prompt Engineering — Delivering a 35% improvement in data reliability and 20% reduction in reporting effort through automation & AI-assisted analytics.</p>
+        <div class="hero__btns">
+          <a href="#project" class="btn btn--primary"><i class="ri-eye-line"></i>View Projects</a>
+          <a href="/cdn-cgi/l/email-protection#8befe3eaf9eae5eeeef8e3bdb2b2b2cbece6eae2e7a5e8e4e6" class="btn btn--outline"><i class="ri-mail-line"></i>Hire Me</a>
+        </div>
+        <div class="hero__info">
+          <div class="hero__info-wrapper">
+            <p class="hero__info-number">35<span style="color:var(--text2);font-size:1rem">%</span></p>
+            <h2 class="hero__info-title">Data Reliability<br>Improvement</h2>
+          </div>
+          <div class="hero__info-wrapper">
+            <p class="hero__info-number">4+</p>
+            <h2 class="hero__info-title">Projects<br>Completed</h2>
+          </div>
+          <div class="hero__info-wrapper">
+            <p class="hero__info-number">60<span style="color:var(--text2);font-size:1rem">%</span></p>
+            <h2 class="hero__info-title">Analysis Time<br>Reduced</h2>
+          </div>
+          <div class="hero__info-wrapper">
+            <p class="hero__info-number">3</p>
+            <h2 class="hero__info-title">Certifications<br>Earned</h2>
+          </div>
+        </div>
+      </div>
+      <div class="hero__img-wrap">
+        <div class="hero__img-dots"></div>
+        <div class="hero__img-blob">
+          <span class="hero__avatar">📊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="section about">
+  <div class="container">
+    <div class="section__header" data-reveal>
+      <h2 class="section__title">About Me</h2>
+      <span class="section__subtitle">Who am I</span>
+    </div>
+    <div class="d-grid about__wrapper">
+      <div class="about__content" data-reveal>
+        <span class="about__tag">Data Analyst</span>
+        <h3 class="about__title">Results-driven Data Analyst & AI Enthusiast</h3>
+        <ul class="skills__list" style="margin-bottom:1.4rem">
+          <li class="skills__item" style="margin-bottom:.8rem"><i class="ri-arrow-right-s-fill"></i>Results-driven Data Analyst with strong expertise in SQL, Python, Power BI, and Tableau — specialized in data cleaning, EDA, visualization, and business reporting.</li>
+          <li class="skills__item" style="margin-bottom:.8rem"><i class="ri-arrow-right-s-fill"></i>Delivered a <strong style="color:var(--primary)">35% improvement in data reliability</strong> and <strong style="color:var(--primary)">20% reduction in reporting effort</strong> through automation and AI-assisted analytics at SAN Technovation.</li>
+          <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Skilled in building scalable GenAI workflows, multi-agent AI systems, prompt engineering, and agentic data pipelines that surface insights faster with less manual effort.</li>
+        </ul>
+        <a href="/cdn-cgi/l/email-protection#e4808c8596858a8181978cd2dddddda48389858d88ca878b89" class="btn btn--primary">Contact Me</a>
+      </div>
+      <div class="skills" data-reveal data-reveal-delay="2">
+        <h3 class="skills__title">Technologies I've been working with:</h3>
+        <div class="skills__wrapper">
+          <div class="skills__content">
+            <h4 class="skills__subtitle">Programming</h4>
+            <ul class="skills__list">
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Python</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>SQL</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Pandas / NumPy</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Matplotlib / Seaborn</li>
+            </ul>
+          </div>
+          <div class="skills__content">
+            <h4 class="skills__subtitle">Visualization</h4>
+            <ul class="skills__list">
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Power BI</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Tableau</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Excel / Power Query</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>VLOOKUP / Pivots</li>
+            </ul>
+          </div>
+        </div>
+        <div class="skills__wrapper">
+          <div class="skills__content">
+            <h4 class="skills__subtitle">SQL Expertise</h4>
+            <ul class="skills__list">
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>JOINs</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Window Functions</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Subqueries</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Query Optimization</li>
+            </ul>
+          </div>
+          <div class="skills__content">
+            <h4 class="skills__subtitle">AI & Tools</h4>
+            <ul class="skills__list">
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Prompt Engineering</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>GenAI Workflows</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Claude / OpenAI API</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Jupyter / GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUALIFICATION ── -->
+<section id="qualification" class="section qualification">
+  <div class="container">
+    <div class="section__header" data-reveal>
+      <h2 class="section__title">Qualification</h2>
+      <span class="section__subtitle">Experience & Education</span>
+    </div>
+
+    <!-- Experience -->
+    <div class="qualification__wrapper" data-reveal>
+      <h3 class="qualification__name"><i class="ri-briefcase-fill"></i>Professional Experience</h3>
+      <div class="d-grid qualification__content">
+        <div class="qualification__item">
+          <h3 class="qualification__title"><h2>Data Analyst Intern</h2></h3><br>
+          <h3 class="qualification__title"><h3>Company: SAN Technovation</h3></h3>
+          <h3 class="qualification__title"><h3>Erode, Tamil Nadu</h3></h3>
+          <ul class="skills__list" style="margin-top:1rem">
+            <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Improved data reliability by 35% by consolidating and cleaning 7 datasets from 5+ different sources</li>
+            <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Developed 4 interactive dashboards using Power BI and Tableau to track 8+ key KPIs</li>
+            <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Wrote 20+ advanced SQL queries (JOINs, Window Functions, Subqueries) for reporting pipelines</li>
+            <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Conducted EDA and identified 10+ actionable insights, with 3 successfully implemented</li>
+            <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Automated business reporting workflows, reducing manual effort by 20%</li>
+          </ul>
+          <span class="qualification__date"><h3>May 2025 – Nov 2025</h3></span>
+        </div>
+        <div class="qualification__item">
+          <h3 class="qualification__title"><h2>Data Analyst — Virtual Experience</h2></h3><br>
+          <h3 class="qualification__title"><h3>Company: Tata Group (Forage)</h3></h3>
+          <h3 class="qualification__title"><h3>Remote</h3></h3>
+          <ul class="skills__list" style="margin-top:1rem">
+            <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Analyzed financial datasets across 3+ delinquency risk segments using Python (Pandas, NumPy)</li>
+            <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Improved targeting accuracy by 15% through data-driven segmentation and analysis</li>
+            <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Built 2 predictive models using AI-assisted feature engineering for risk scoring</li>
+            <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Automated workflows — reduced decision time from 3 days to 1 day, saving 6+ hrs/week</li>
+          </ul>
+          <span class="qualification__date"><h3>Jun 2025</h3></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="qualification__wrapper" data-reveal>
+      <h3 class="qualification__name"><i class="ri-booklet-fill"></i>Education</h3>
+      <div class="d-grid qualification__content">
+        <div class="qualification__item">
+          <h3 class="qualification__title"><h2>Bachelor of Engineering in Computer Science</h2></h3><br>
+          <h3 class="qualification__title"><h3>Velalar College of Engineering and Technology</h3></h3>
+          <h3 class="qualification__title"><h4>Erode, Tamil Nadu</h4></h3>
+          <span class="qualification__date"><h3>2022 – 2026</h3></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="qualification__footer" data-reveal>
+      <p class="qualification__footer-text">See my full profile</p>
+      <a href="https://linkedin.com/in/dharaneesh6999" target="_blank" class="btn btn--primary"><i class="ri-linkedin-fill"></i>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="service" class="section service">
+  <div class="container">
+    <div class="section__header" data-reveal>
+      <h2 class="section__title">Services</h2>
+      <span class="section__subtitle">What I Do</span>
+    </div>
+    <div class="d-grid service__wrapper">
+      <div class="service__card" data-reveal data-reveal-delay="1">
+        <div class="service__icon"><i class="ri-bar-chart-2-fill"></i></div>
+        <h3 class="service__title">Data Analytics<br>& EDA</h3>
+        <ul class="skills__list">
+          <li class="skills__item" style="margin-bottom:.55rem"><i class="ri-arrow-right-s-fill"></i>Deep exploratory data analysis on complex datasets — identifying trends, anomalies, and actionable insights using Python, Pandas, and NumPy</li>
+          <li class="skills__item" style="margin-bottom:.55rem"><i class="ri-arrow-right-s-fill"></i>Data cleaning and consolidation across 5+ disparate sources, improving reliability by up to 35%</li>
+          <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Automation of analytics workflows reducing decision-making time and manual reporting effort significantly</li>
+        </ul>
+      </div>
+      <div class="service__card" data-reveal data-reveal-delay="2">
+        <div class="service__icon"><i class="ri-layout-4-fill"></i></div>
+        <h3 class="service__title">Dashboard<br>Development</h3>
+        <ul class="skills__list">
+          <li class="skills__item" style="margin-bottom:.55rem"><i class="ri-arrow-right-s-fill"></i>Build interactive KPI dashboards in Power BI and Tableau tracking 8+ metrics with real-time data integration</li>
+          <li class="skills__item" style="margin-bottom:.55rem"><i class="ri-arrow-right-s-fill"></i>Create stakeholder-ready business reports, executive summaries, and data storytelling visualizations</li>
+          <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Design scalable BI architectures with advanced DAX measures, calculated columns, and drill-through filters</li>
+        </ul>
+      </div>
+      <div class="service__card" data-reveal data-reveal-delay="3">
+        <div class="service__icon"><i class="ri-robot-2-fill"></i></div>
+        <h3 class="service__title">AI & GenAI<br>Workflows</h3>
+        <ul class="skills__list">
+          <li class="skills__item" style="margin-bottom:.55rem"><i class="ri-arrow-right-s-fill"></i>Design multi-agent AI pipelines (Planner → Analyst → Critic) to automate EDA, anomaly detection, and insight generation — cutting analysis time by 60%</li>
+          <li class="skills__item" style="margin-bottom:.55rem"><i class="ri-arrow-right-s-fill"></i>Advanced prompt engineering for Claude API and OpenAI API — structured reasoning chains, few-shot prompting, and chain-of-thought techniques</li>
+          <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Build scalable GenAI workflows that deliver automated business reports and consistent insight outputs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="project" class="section testimonial">
+  <div class="container">
+    <div class="section__header" data-reveal>
+      <h2 class="section__title">Projects</h2>
+      <span class="section__subtitle">Featured Work</span>
+    </div>
+        <div class="proj-slider" data-reveal>
+      <div class="proj-track">
+
+        <div class="testimonial__card proj-slide active">
+          <div class="proj-placeholder">⚙️</div>
+          <div class="testimonial__content">
+            <h1>AI Impact on Jobs — Automation Risk Analysis</h1><br>
+            <h4>Python · EDA · AI Workflows · Data Cleaning</h4>
+            <ul class="skills__list">
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Analyzed 3,000+ job records across 10+ industries to evaluate automation risk</li>
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Identified 24.7% high-risk roles (probability &gt;70%) and key workforce trends</li>
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Resolved 500+ data inconsistencies, improving dataset accuracy by 20%</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Reduced overall analysis time by 40% using AI-assisted workflows</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="testimonial__card proj-slide">
+          <div class="proj-placeholder">🎬</div>
+          <div class="testimonial__content">
+            <h1>Netflix Content Performance Dashboard</h1><br>
+            <h4>Excel · Python · KPI Tracking · EDA</h4>
+            <ul class="skills__list">
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Processed 8,000+ records and handled 300+ missing values for accurate analysis</li>
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Built an interactive dashboard tracking 5 key content performance KPIs</li>
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Identified high-performing genres and content trends to support data-driven strategy</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Produced business reporting summaries highlighting content ROI insights for stakeholder review</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="testimonial__card proj-slide">
+          <div class="proj-placeholder">🛒</div>
+          <div class="testimonial__content">
+            <h1>Zepto Inventory &amp; Sales Analysis</h1><br>
+            <h4>SQL · Power BI · Automation · Inventory Analytics</h4>
+            <ul class="skills__list">
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Analyzed 10,000+ records across 4 tables using advanced SQL queries</li>
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Identified underperforming product categories and provided actionable recommendations</li>
+              <li class="skills__item" style="margin-bottom:.6rem"><i class="ri-arrow-right-s-fill"></i>Developed a Power BI dashboard for real-time sales and inventory monitoring</li>
+              <li class="skills__item"><i class="ri-arrow-right-s-fill"></i>Reduced reporting time by 30% through automation, improving data-driven decision making</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+      <div class="proj-nav">
+        <button class="proj-btn" id="projPrev"><i class="ri-arrow-left-s-line"></i></button>
+        <div class="proj-dots" id="projDots"></div>
+        <button class="proj-btn" id="projNext"><i class="ri-arrow-right-s-line"></i></button>
+      </div>
+    </div></section>
+
+
+
+<!-- ── CERTIFICATION ── -->
+<section id="certification" class="section certification">
+  <div class="container">
+    <div class="section__header" data-reveal>
+      <h2 class="section__title">Achievements & Certifications</h2>
+      <span class="section__subtitle">Recognition</span>
+    </div>
+
+    <div class="qualification__wrapper" data-reveal>
+      <h3 class="qualification__name"><i class="ri-trophy-fill"></i>Achievements</h3>
+      <div class="achieve__item"><i class="ri-arrow-right-s-fill"></i>Delivered 35% improvement in data reliability at SAN Technovation by building consolidated data pipelines across 5+ sources</div>
+      <div class="achieve__item"><i class="ri-arrow-right-s-fill"></i>Built multi-agent AI system that reduced analysis time by 60% — recognized as a major efficiency gain for business reporting workflows</div>
+      <div class="achieve__item"><i class="ri-arrow-right-s-fill"></i>Completed Tata Group Virtual Data Analyst Experience, improving targeting accuracy by 15% and saving 6+ hours per week through automation</div>
+      <div class="achieve__item"><i class="ri-arrow-right-s-fill"></i>Analyzed 3,000+ job records and resolved 500+ inconsistencies in the AI Automation Risk Analysis project — 40% faster than baseline</div>
+    </div>
+
+    <div class="qualification__wrapper" data-reveal>
+      <h3 class="qualification__name"><i class="ri-medal-fill"></i>Certifications</h3>
+      <div class="cert__grid">
+        <div class="cert__item">
+          <div class="cert__icon">🏅</div>
+          <div class="cert__text">IBM Data Analyst Professional Certificate</div>
+        </div>
+        <div class="cert__item">
+          <div class="cert__icon">🤖</div>
+          <div class="cert__text">Generative AI Tools — Certified Practitioner</div>
+        </div>
+        <div class="cert__item">
+          <div class="cert__icon">💡</div>
+          <div class="cert__text">ChatGPT & AI Fundamentals</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer" class="footer">
+  <div class="container">
+    <div class="d-grid footer__wrapper">
+      <div class="footer__content">
+        <h4 class="footer__title">Follow Me</h4>
+        <ul class="footer__social-list">
+          <li><a href="https://linkedin.com/in/dharaneesh6999" target="_blank" class="footer__social-link"><i class="ri-linkedin-fill"></i></a></li>
+          <li><a href="https://github.com/Dharaneeshsundarmoothy" target="_blank" class="footer__social-link"><i class="ri-github-fill"></i></a></li>
+          <li><a href="https://wa.me/919787743965" class="footer__social-link"><i class="ri-whatsapp-fill"></i></a></li>
+        </ul>
+      </div>
+      <div class="footer__content">
+        <h4 class="footer__title">Email</h4>
+        <a href="/cdn-cgi/l/email-protection#74101c1506151a1111071c424d4d4d341319151d185a171b19" class="footer__contact"><span class="__cf_email__" data-cfemail="5034383122313e353523386669696910373d31393c7e333f3d">[email&#160;protected]</span></a>
+      </div>
+      <div class="footer__content">
+        <h4 class="footer__title">Phone</h4>
+        <a href="tel:+919787743965" class="footer__contact">+91 97877 43965</a>
+      </div>
+    </div>
+    <p class="footer__copyright" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border2)">Dharaneesh S</p>
+    <p class="footer__copyright">&copy; 2025 — All Rights Reserved · Erode, Tamil Nadu</p>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop"><i class="ri-arrow-up-line"></i></button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+<script>
+// ── SWIPER ──
+new Swiper('.testimonial__wrapper',{
+  loop:true,
+  slidesPerView:1,
+  spaceBetween:24,
+  pagination:{el:'.swiper-pagination',clickable:true},
+  autoplay:{delay:5000,disableOnInteraction:false},
+  grabCursor:true,
+});
+
+// ── NAV TOGGLE ──
+const toggle=document.getElementById('nav-toggle');
+const close=document.getElementById('nav-close');
+const menu=document.getElementById('nav-menu');
+toggle.addEventListener('click',()=>menu.classList.add('open'));
+close.addEventListener('click',()=>menu.classList.remove('open'));
+menu.querySelectorAll('.nav__link').forEach(l=>l.addEventListener('click',()=>menu.classList.remove('open')));
+
+// ── ACTIVE NAV LINK ──
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav__link');
+window.addEventListener('scroll',()=>{
+  const scrollY=window.scrollY;
+  sections.forEach(s=>{
+    if(scrollY>=s.offsetTop-100&&scrollY<s.offsetTop+s.offsetHeight-100){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector('.nav__link[href="#'+s.id+'"]');
+      if(a)a.classList.add('active');
+    }
+  });
+  // Header shadow
+  document.getElementById('header').classList.toggle('scrolled',scrollY>20);
+  // Scroll top btn
+  document.getElementById('scrollTop').classList.toggle('show',scrollY>400);
+});
+
+// ── SCROLL TO TOP ──
+document.getElementById('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+
+// ── PROJECT SLIDER ──
+(function(){
+  const slides = document.querySelectorAll('.proj-slide');
+  const dotsContainer = document.getElementById('projDots');
+  let current = 0;
+  slides.forEach((_,i)=>{
+    const d = document.createElement('span');
+    d.className = 'proj-dot' + (i===0?' active':'');
+    d.addEventListener('click',()=>goTo(i));
+    dotsContainer.appendChild(d);
+    slides[i].addEventListener('click',()=>goTo(i));
+  });
+  function goTo(n){
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    slides[current].scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  document.getElementById('projPrev').addEventListener('click',()=>goTo(current-1));
+  document.getElementById('projNext').addEventListener('click',()=>goTo(current+1));
+})();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('[data-reveal]');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target);}});
+},{threshold:0.1});
+revealEls.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
